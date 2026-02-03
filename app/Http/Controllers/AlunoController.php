@@ -35,20 +35,9 @@ class AlunoController extends Controller
         return redirect()->route('aluno.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        //
+
     }
 
     /**
@@ -56,7 +45,9 @@ class AlunoController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validade([
+            'nome' => ['required', 'string', 'min:3'],
+        ])
     }
 
     /**
