@@ -10,7 +10,7 @@ class AlunoController extends Controller
     public function index()
     {
         $alunos = Aluno::orderByDesc('id')->get();
-        return view('aluno.index', compact('alunos'));
+        return view('alunos.index', compact('alunos'));
     }
 
     public function create()
@@ -20,9 +20,9 @@ class AlunoController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validade([
+        $validated = $request->validate([
             'nome' => ['required', 'string', 'min:3'],
-            'email' => ['required' , 'email' , 'unique:aluno'],
+            'email' => ['required' , 'email' , 'unique:alunos'],
             'data_nascimento' => ['required', 'date'],
         ]);
 
@@ -32,29 +32,34 @@ class AlunoController extends Controller
             'data_nascimento' => $validated['data_nascimento'],
         ]);
 
-        return redirect()->route('aluno.index');
+        return redirect()->route('alunos.index');
     }
 
-    public function edit(string $id)
+    public function edit(Aluno $aluno)
     {
-
+        return view('alunos.edit', compact('aluno'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Aluno $aluno)
     {
-        $validated = $request->validade([
+        $validated = $request->validate([
             'nome' => ['required', 'string', 'min:3'],
-        ])
+            'email' => ['required', 'email', 'unique:alunos,email,' . $aluno->id],
+            'data_nascimento' => ['required', 'date'],
+        ]);
+
+        $aluno->update([
+            'nome' => $validated['nome'],
+            'email' => $validated['email'],
+            'data_nascimento' => $validated['data_nascimento'],
+        ]);
+
+        return redirect()->route('alunos.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Aluno $aluno)
     {
-        //
+        $aluno->delete();
+        return redirect()->route('alunos.index');
     }
 }
